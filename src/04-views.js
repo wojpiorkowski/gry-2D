@@ -271,7 +271,7 @@ function vAvatar(first) {
     if (!p3) $('#st-av').innerHTML = avatarSVG(av, 'dance');
     $('#drawn').classList.toggle('dim', !!p3);
     const list = PICS.concat(CHARS3D.filter(c => c.id === a3));
-    $('#chars3d').innerHTML = list.map(c => `<button class="ch3" data-c3="${c.id}" aria-pressed="${a3 === c.id}"><img class="av av-img" src="${esc(c.img)}" alt="" draggable="false" loading="lazy">${esc(c.name)}</button>`).join('')
+    $('#chars3d').innerHTML = list.map(c => `<button class="ch3" data-c3="${c.id}" aria-pressed="${a3 === c.id}"><img class="av av-img" src="${esc(c.img)}" alt="" draggable="false" onerror="this.parentNode.hidden=true">${esc(c.name)}</button>`).join('')
       + (own3d ? `<button class="ch3" data-c3="own" aria-pressed="${a3 === 'own'}">${pAv({ avatar3d: own3d })}Moja postać</button>` : '')
       + `<button class="ch3" data-c3="" aria-pressed="${!a3}" style="--sb:${STYLE[av.style].bg}">${avatarSVG(av)}Rysowana</button>`;
     $('#stage').style.setProperty('--stage', STYLE[av.style].bg);
