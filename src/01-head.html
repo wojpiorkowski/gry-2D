@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Kraina Gier 2D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -433,4 +434,37 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
 @keyframes toastin{from{transform:translate(-50%,20px);opacity:0}}
 .banner{background:#fff1c2;border-bottom:3px solid #f2d36b;font-weight:700;font-size:14px}
 .banner .wrap{padding-block:8px}
+/* ---------- nowa grafika (Higgsfield): tła ekranów, plakat, okładki gier, postacie z bajki ---------- */
+body{background-attachment:fixed;background-size:cover;background-position:center}
+body[data-v=vLogin],body[data-v=vRegister],body[data-v=vVerify],body[data-v=vForgot],body[data-v=vName]{background-image:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),url(obrazy/tla/brama.webp)}
+body[data-v=vTeacher],body[data-v=vHwEdit]{background-image:linear-gradient(rgba(238,248,255,.72),rgba(238,248,255,.86)),url(obrazy/tla/klasa.webp)}
+body[data-v=vChildHome],body[data-v=vLevels]{background-image:linear-gradient(rgba(238,248,255,.55),rgba(238,248,255,.8)),url(obrazy/tla/mapa.webp)}
+body[data-v=vAvatar]{background-image:linear-gradient(rgba(255,246,252,.45),rgba(255,246,252,.7)),url(obrazy/tla/studio.webp)}
+body[data-v=vLanding]{background:#fff6e4}
+.poster{position:relative;background:url(obrazy/tla/wyspa.webp) center/cover;min-height:clamp(340px,52vw,600px);display:flex;align-items:flex-end;overflow:hidden}
+.poster::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#fff6e4)}
+.poster-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);align-items:end;gap:10px;padding-top:30px}
+.poster-txt{text-align:center;padding-bottom:28px}
+.poster-txt h1{font-size:clamp(38px,6.4vw,76px);color:#fff;text-shadow:0 4px 0 #3c6fd6,0 10px 30px rgba(31,45,71,.35);letter-spacing:-.5px}
+.poster-txt h1 span{display:block;color:var(--sun);text-shadow:0 4px 0 #d9901a,0 10px 30px rgba(31,45,71,.35)}
+.poster-txt .lead{margin:14px auto 0;color:var(--ink);background:rgba(255,255,255,.88);border-radius:18px;padding:12px 18px;font-weight:700;font-size:17px}
+.poster-kid{width:100%;max-height:clamp(220px,40vw,500px);object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 18px rgba(31,45,71,.25));animation:pic-bob 3s ease-in-out infinite;transform-origin:50% 100%}
+.poster-kid.r{animation-delay:-1.5s}
+@media (max-width:700px){.poster-in{grid-template-columns:1fr 1fr}.poster-txt{grid-column:1/-1;grid-row:1}.poster-kid{max-height:230px}}
+.gcard .gcover{display:block;width:calc(100% + 32px);margin:-16px -16px 4px;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r) var(--r) 0 0;background:color-mix(in srgb,var(--gc) 18%, #fff)}
+.gcard .gs{z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+@media (max-width:560px){.gcard .gcover{width:calc(100% + 24px);margin:-12px -12px 4px}.gcard .gs{position:absolute}}
+.av-img.av-pic{object-fit:contain;object-position:50% 100%;animation:pic-bob 2.6s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 100%;filter:drop-shadow(0 6px 6px rgba(31,45,71,.18))}
+.av-pic.dance{animation:pic-dance 1.1s ease-in-out infinite}
+.av-pic.walk{animation:pic-walk .7s ease-in-out infinite}
+@keyframes pic-bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3%) scale(.985,1.015)}}
+@keyframes pic-dance{0%,100%{transform:rotate(-5deg) translateY(0)}25%{transform:rotate(0) translateY(-8%)}50%{transform:rotate(5deg) translateY(0)}75%{transform:rotate(0) translateY(-8%)}}
+@keyframes pic-walk{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-4%)}}
+.pics .ch3{background:linear-gradient(#fff,#f3ecff);padding:6px 4px 10px}
+.pics .ch3 .av{width:100%;height:120px}
+.pics{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.pk .av-pic{height:clamp(90px,14vw,150px);width:auto;max-width:none;margin:0 auto}
+.reward{background:url(obrazy/tla/nagroda.webp) center/cover;border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+.reward h2{background:rgba(255,255,255,.9);border-radius:16px;padding:6px 16px}
+@media (prefers-reduced-motion:reduce){.av-pic,.poster-kid{animation:none!important}}
 </style>

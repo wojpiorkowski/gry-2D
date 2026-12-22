@@ -30,7 +30,7 @@ function goHome() { const m = me(); if (m && m.teacher) go(vTeacher, 'board'); e
 
 /* ===================== plac zabaw („filmik” z awatarami) ===================== */
 function playground(el, kids) {
-  if (!kids.length) kids = [GUEST, { name: 'Ty?', avatar: { style: 'hero', skin: 1, hair: 3, hairStyle: 'curly' } }, { name: 'Kolega', avatar: { style: 'dino', skin: 3 } }];
+  if (!kids.length) kids = [{ name: 'Ola', avatar3d: { id: 'p_lisek' } }, { name: 'Ty?', avatar3d: { id: 'p_smok' } }, { name: 'Kotka', avatar3d: { id: 'p_kotek' } }, { name: 'Kosmonauta', avatar3d: { id: 'p_astro' } }];
   kids = kids.slice(0, 12);
   const n = kids.length, acts = ['walk', 'hop', 'dance', 'walk', 'hop'];
   const ballPair = n >= 2 ? [0, Math.min(n - 1, 2)] : null;
@@ -59,10 +59,13 @@ function playground(el, kids) {
 /* ===================== strona startowa ===================== */
 function vLanding() {
   const kids = Store.kids();
-  view(`<div class="wrap hero">
-    <div class="stack"><h1>Kraina Gier <span>klasy 2D</span></h1>
-    <p class="lead">Mini gry z matematyki, polskiego, przyrody i angielskiego, dopasowane do drugiej klasy. Każde dziecko gra swoją postacią, a Pani zadaje zadania i widzi postępy.</p></div>
-    <div id="pg"></div>
+  view(`<section class="poster"><div class="poster-in wrap">
+      <img class="poster-kid l" src="obrazy/postacie/p_lisek.webp" alt="">
+      <div class="poster-txt"><h1>Kraina Gier <span>klasy 2D</span></h1>
+      <p class="lead">Mini gry z matematyki, polskiego, przyrody i angielskiego dla drugiej klasy. Każde dziecko gra swoją postacią, a Pani zadaje zadania i widzi postępy.</p></div>
+      <img class="poster-kid r" src="obrazy/postacie/p_smok.webp" alt="">
+    </div></section>
+    <div class="wrap hero">
     <div class="hero-cta">
       <button class="cta-card" id="c-login"><span class="ic" style="background:#e6f3ff">🎮</span><span><b>Zaloguj się</b><span>E-mail rodzica i PIN</span></span></button>
       <button class="cta-card" id="c-reg"><span class="ic" style="background:#fff1c2">➕</span><span><b>Dodaj dziecko</b><span>Załóż konto i stwórz postać</span></span></button>
@@ -70,6 +73,8 @@ function vLanding() {
     </div>
     <h2 class="sec-title" style="margin-top:14px">10 gier na start</h2>
     <div class="games-grid">${GAMES.map(g => gameCard(g)).join('')}</div>
+    <h2 class="sec-title" style="margin-top:14px">Nasza klasa na placu zabaw</h2>
+    <div id="pg"></div>
     ${Store.mode === 'db' ? '<div class="note blue" style="margin-top:6px">Chcesz zobaczyć, jak to wygląda z całą klasą? <button class="link" id="c-demo">Otwórz pokaz z przykładowymi dziećmi i wynikami</button> (nie zmienia danych klasy).</div>' : ''}
   </div><footer class="foot wrap">Prototyp portalu dla klasy 2D. Gry ułożone według podstawy programowej edukacji wczesnoszkolnej (klasa 2).</footer>`);
   playground($('#pg'), kids);
@@ -82,7 +87,7 @@ function vLanding() {
 vLanding.live = true;
 function gameCard(g, kidId) {
   const best = kidId ? [1, 2, 3].map(l => bestStars(kidId, g.id, l)).reduce((a, b) => a + b, 0) : null;
-  return `<button class="gcard" data-g="${g.id}" style="--gc:${SUBJ[g.subj].c}"><span class="gs">${SUBJ[g.subj].n}</span><span class="gi">${g.icon}</span><b>${g.name}</b><span class="gd">${g.desc}</span>${best !== null ? `<span class="best">${'★'.repeat(Math.min(best, 9))}${best ? '' : '<span class="muted" style="letter-spacing:0">Jeszcze bez gwiazdek</span>'}</span>` : ''}</button>`;
+  return `<button class="gcard" data-g="${g.id}" style="--gc:${SUBJ[g.subj].c}"><span class="gs">${SUBJ[g.subj].n}</span><img class="gcover" src="obrazy/okladki/${g.id}.webp" alt="" loading="lazy"><b>${g.name}</b><span class="gd">${g.desc}</span>${best !== null ? `<span class="best">${'★'.repeat(Math.min(best, 9))}${best ? '' : '<span class="muted" style="letter-spacing:0">Jeszcze bez gwiazdek</span>'}</span>` : ''}</button>`;
 }
 
 /* ===================== logowanie ===================== */
@@ -231,13 +236,13 @@ function vAvatar(first) {
   let aiNote = '';
   // Postać 3D: id gotowej postaci, 'own' (własny model, np. z Meshy) albo null (rysowana)
   const own3d = k.avatar3d && !k.avatar3d.id ? k.avatar3d : null;
-  let a3 = k.avatar3d ? (k.avatar3d.id || 'own') : null, stage3d = null, shown3d;
+  let a3 = k.avatar3d ? (k.avatar3d.id || 'own') : (first ? PICS[0].id : null), stage3d = null, shown3d;
   view(`<div class="wrap maker">
     <div class="stage" id="stage"><div id="st-av"></div><h3>${esc(k.name)}</h3><p class="muted" id="st-style"></p></div>
     <div class="stack">
-      <div class="card stack"><h2 style="font-size:26px">⭐ Ruchoma postać 3D</h2>
-        <p class="muted">Wybierz gotową postać, która macha, skacze i tańczy w grach. Możesz też zostać przy rysowanej postaci ze zdjęć (kroki niżej).</p>
-        <div class="chars3d" id="chars3d"></div></div>
+      <div class="card stack"><h2 style="font-size:26px">⭐ Wybierz swoją postać</h2>
+        <p class="muted">Każda postać ma swojego zwierzaka i będzie z Tobą grać we wszystkich grach. Na samym końcu jest też prosta postać rysowana ze zdjęć (kroki niżej).</p>
+        <div class="chars3d pics" id="chars3d"></div></div>
       <div class="drawn stack" id="drawn">
       <div class="card stack"><h2 style="font-size:26px">1. Zdjęcia dziecka (do 3)</h2>
         <p class="muted">Najlepiej twarz z przodu, w dobrym świetle. AI obejrzy zdjęcia i narysuje podobną postać: kolor włosów, fryzurę, oczy, okulary, piegi.</p>
@@ -265,11 +270,12 @@ function vAvatar(first) {
     }
     if (!p3) $('#st-av').innerHTML = avatarSVG(av, 'dance');
     $('#drawn').classList.toggle('dim', !!p3);
-    $('#chars3d').innerHTML = `<button class="ch3" data-c3="" aria-pressed="${!a3}" style="--sb:${STYLE[av.style].bg}">${avatarSVG(av)}Rysowana</button>`
+    const list = PICS.concat(CHARS3D.filter(c => c.id === a3));
+    $('#chars3d').innerHTML = list.map(c => `<button class="ch3" data-c3="${c.id}" aria-pressed="${a3 === c.id}"><img class="av av-img" src="${esc(c.img)}" alt="" draggable="false" loading="lazy">${esc(c.name)}</button>`).join('')
       + (own3d ? `<button class="ch3" data-c3="own" aria-pressed="${a3 === 'own'}">${pAv({ avatar3d: own3d })}Moja postać</button>` : '')
-      + CHARS3D.map(c => `<button class="ch3" data-c3="${c.id}" aria-pressed="${a3 === c.id}"><img class="av av-img" src="${esc(c.img)}" alt="" draggable="false">${esc(c.name)}</button>`).join('');
+      + `<button class="ch3" data-c3="" aria-pressed="${!a3}" style="--sb:${STYLE[av.style].bg}">${avatarSVG(av)}Rysowana</button>`;
     $('#stage').style.setProperty('--stage', STYLE[av.style].bg);
-    $('#st-style').textContent = p3 ? (a3 === 'own' ? 'Moja postać 3D' : CHAR3D[a3].name) + ' · postać 3D' : STYLE[av.style].name + (aiNote ? ' · ' + aiNote : '');
+    $('#st-style').textContent = p3 ? (a3 === 'own' ? 'Moja postać 3D' : CHAR3D[a3].name + (CHAR3D[a3].pic ? '' : ' · postać 3D')) : STYLE[av.style].name + (aiNote ? ' · ' + aiNote : '');
     $('#styles').innerHTML = STYLES.map(s => `<button class="sty" data-s="${s.id}" aria-pressed="${s.id === av.style}" style="--sb:${s.bg}">${avatarSVG(Object.assign({}, av, { style: s.id }))}${s.name}</button>`).join('');
     $('#sw-skin').innerHTML = SKINS.map((c, i) => `<button class="sw" data-skin="${i}" aria-pressed="${i === av.skin}" style="background:${c}" aria-label="Skóra ${SKIN_N[i]}"></button>`).join('');
     $('#sw-hair').innerHTML = HAIRS.map((c, i) => `<button class="sw" data-hair="${i}" aria-pressed="${i === av.hair}" style="background:${c}" aria-label="Włosy ${HAIR_N[i]}"></button>`).join('');

@@ -72,7 +72,7 @@ function seedLocal() {
     const id = 'demo' + i;
     S.kids[id] = { id, demo: true, email: name.toLowerCase().replace('ś', 's') + '@demo.pl', pin: hp('1111'), verified: true, name, created: now - 20 * DAY,
       avatar: { style, skin, hair, hairStyle: hs, eye, glasses: !!glasses, freckles: !!freckles, bow: i % 3 === 0 } };
-    const c3 = { Bartek: 'kk_knight', Zosia: 'kk_rogue', Kuba: 'robot', Lena: 'kk_mage', 'Staś': 'kk_barbarian' }[name];
+    const c3 = { Ala: 'p_kotek', Bartek: 'p_astro', Zosia: 'p_wrozka', Kuba: 'p_dino', Hania: 'p_syrenka', 'Staś': 'p_pilkarz', Lena: 'p_czarodziej', Antek: 'p_rycerz' }[name];
     if (c3) S.kids[id].avatar3d = { id: c3 };
     const weak = games[i % 8];
     const n = R(7, 16);
@@ -146,7 +146,7 @@ let CLEAN = [];
 function onCleanup(f) { CLEAN.push(f); }
 function cleanup() { CLEAN.forEach(f => { try { f(); } catch (e) { } }); CLEAN = []; }
 let CUR = null, rrTimer = null;
-function go(fn, ...args) { cleanup(); CUR = { fn, args }; fn(...args); window.scrollTo(0, 0); renderHeader(); }
+function go(fn, ...args) { cleanup(); CUR = { fn, args }; document.body.dataset.v = fn.name; fn(...args); window.scrollTo(0, 0); renderHeader(); }
 function rerender() { if (!CUR || !CUR.fn.live) return; const y = window.scrollY; cleanup(); CUR.fn(...CUR.args); window.scrollTo(0, y); renderHeader(); }
 function scheduleRerender() { clearTimeout(rrTimer); rrTimer = setTimeout(() => { if (!document.querySelector('.modal-bg') && !document.activeElement?.matches('input,textarea,select')) rerender(); }, 400); }
 const app = () => $('#app');

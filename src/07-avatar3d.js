@@ -9,7 +9,16 @@ const CHARS3D = [
   ['kk_knight', 'Rycerz', CL_KAY], ['kk_mage', 'Czarodziej', CL_KAY], ['kk_rogue', 'Łuczniczka', CL_KAY],
   ['kk_rogue_hooded', 'Leśna zwiadowczyni', CL_KAY], ['kk_barbarian', 'Wiking', CL_KAY], ['robot', 'Robocik', CL_ROBOT],
 ].map(([id, name, clips]) => ({ id, name, clips, glb: `postacie/${id}.glb.json`, img: `postacie/${id}.png` }));
-const CHAR3D = Object.fromEntries(CHARS3D.map(c => [c.id, c]));
+// Postacie z bajki: obrazki wygenerowane w Higgsfield (render 3D w stylu filmów animowanych), tło wycięte.
+// To też „postacie” w sensie avatar3d = { id }, tylko bez modelu .glb, więc ożywiamy je animacją CSS.
+const PICS = [
+  ['p_lisek', 'Ola i lisek'], ['p_smok', 'Odkrywca ze smokiem'], ['p_kotek', 'Kotka w okularach'], ['p_astro', 'Astronauta'],
+  ['p_rycerz', 'Rycerz'], ['p_wrozka', 'Wróżka'], ['p_pirat', 'Piratka'], ['p_syrenka', 'Syrenka'],
+  ['p_super', 'Superbohater'], ['p_dino', 'Dinozaurek'], ['p_czarodziej', 'Czarodziej'], ['p_detektyw', 'Detektywka'],
+  ['p_ninja', 'Ninja'], ['p_pilkarz', 'Piłkarz'], ['p_naukowiec', 'Naukowczyni'], ['p_weterynarz', 'Weterynarka'],
+  ['p_malarka', 'Malarka'], ['p_konstruktor', 'Konstruktor robotów'], ['p_baletnica', 'Baletnica'], ['p_strazak', 'Strażak'],
+].map(([id, name]) => ({ id, name, pic: true, img: `obrazy/postacie/${id}.webp` }));
+const CHAR3D = Object.fromEntries(CHARS3D.concat(PICS).map(c => [c.id, c]));
 // Strona na claude.ai nie serwuje plików .glb, więc build.sh pakuje je do .glb.json ({ b64 }); zwykłe .glb też działają
 async function loadGLB(url, loader) {
   if (!url.endsWith('.json')) return loader.loadAsync(url);
@@ -25,7 +34,7 @@ function av3dOf(p) {
 }
 function pAv(p, cls = '') {
   const a = av3dOf(p);
-  if (a && a.img) return `<img class="av av-img ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
+  if (a && a.img) return `<img class="av av-img${a.pic ? ' av-pic' : ''} ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
   return avatarSVG(avOf(p), cls);
 }
 let THREE_LIB = null;

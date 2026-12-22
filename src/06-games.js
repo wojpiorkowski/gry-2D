@@ -217,7 +217,7 @@ function vGame(gid, level, ctx) {
 async function results(g, level, ctx, r, area) {
   await recordSession(ctx.players, { game: g.id, level, correct: r.correct, total: r.total, stars: r.stars, sec: r.sec, done: true, mode: ctx.mode, hw: ctx.hw || null, per: r.per });
   const title = r.stars === 3 ? 'Mistrzostwo!' : r.stars === 2 ? 'Świetnie!' : r.stars === 1 ? 'Dobra robota!' : 'Ćwiczymy dalej!';
-  area.innerHTML = `<div class="results"><div class="avs">${ctx.players.map((p, i) => `<div class="av-slot" data-i="${i}">${pAv(p, 'dance')}</div>`).join('')}</div><h2>${title}</h2>
+  area.innerHTML = `<div class="results reward"><div class="avs">${ctx.players.map((p, i) => `<div class="av-slot" data-i="${i}">${pAv(p, 'dance')}</div>`).join('')}</div><h2>${title}</h2>
     <div class="stars">${[1, 2, 3].map(n => `<span class="${n <= r.stars ? 'on' : ''}">★</span>`).join('')}</div>
     <p style="font-size:20px;font-weight:800">${r.per ? ctx.players.map(p => `${esc(p.name)}: ${(r.per[p.id] || r).correct}/${(r.per[p.id] || r).total}`).join(' · ') : `${r.correct} z ${r.total} dobrze`} · ${fmtSec(r.sec)}</p>
     <p class="muted">+${r.correct * 10 + r.stars * 5} punktów${ctx.players.some(p => p.guest) ? ' (gość nie zbiera punktów)' : ''}</p>
