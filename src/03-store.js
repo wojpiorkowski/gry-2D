@@ -72,7 +72,7 @@ function seedLocal() {
     const id = 'demo' + i;
     S.kids[id] = { id, demo: true, email: name.toLowerCase().replace('ś', 's') + '@demo.pl', pin: hp('1111'), verified: true, name, created: now - 20 * DAY,
       avatar: { style, skin, hair, hairStyle: hs, eye, glasses: !!glasses, freckles: !!freckles, bow: i % 3 === 0 } };
-    const c3 = { Ala: 'p_kotek', Bartek: 'p_astro', Zosia: 'p_wrozka', Kuba: 'p_dino', Hania: 'p_syrenka', 'Staś': 'p_pilkarz', Lena: 'p_czarodziej', Antek: 'p_rycerz' }[name];
+    const c3 = { Ala: 'p_kotek', Bartek: 'p_astro', Zosia: 'p_wrozka', Kuba: 'p_dino', Hania: 'p_syrenka', 'Staś': 'p_kucharz', Lena: 'p_czarodziej', Antek: 'p_rycerz' }[name];
     if (c3) S.kids[id].avatar3d = { id: c3 };
     const weak = games[i % 8];
     const n = R(7, 16);

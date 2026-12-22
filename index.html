@@ -1,5 +1,7 @@
 <meta charset="utf-8">
 <title>Kraina Gier 2D</title>
+<meta name="claude:search" content="Kolorowy portal mini gier edukacyjnych dla drugiej klasy szkoły podstawowej, na tablicę interaktywną. Dzieci wybierają postać z bajki ze zwierzakiem, grają w gry z matematyki, polskiego, przyrody i angielskiego, a nauczycielka zadaje zadania i widzi wyniki. Grafika w stylu filmów animowanych 3D.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -769,7 +771,7 @@ function seedLocal() {
     const id = 'demo' + i;
     S.kids[id] = { id, demo: true, email: name.toLowerCase().replace('ś', 's') + '@demo.pl', pin: hp('1111'), verified: true, name, created: now - 20 * DAY,
       avatar: { style, skin, hair, hairStyle: hs, eye, glasses: !!glasses, freckles: !!freckles, bow: i % 3 === 0 } };
-    const c3 = { Ala: 'p_kotek', Bartek: 'p_astro', Zosia: 'p_wrozka', Kuba: 'p_dino', Hania: 'p_syrenka', 'Staś': 'p_pilkarz', Lena: 'p_czarodziej', Antek: 'p_rycerz' }[name];
+    const c3 = { Ala: 'p_kotek', Bartek: 'p_astro', Zosia: 'p_wrozka', Kuba: 'p_dino', Hania: 'p_syrenka', 'Staś': 'p_kucharz', Lena: 'p_czarodziej', Antek: 'p_rycerz' }[name];
     if (c3) S.kids[id].avatar3d = { id: c3 };
     const weak = games[i % 8];
     const n = R(7, 16);
@@ -1873,7 +1875,7 @@ const PICS = [
   ['p_lisek', 'Ola i lisek'], ['p_smok', 'Odkrywca ze smokiem'], ['p_kotek', 'Kotka w okularach'], ['p_astro', 'Astronauta'],
   ['p_rycerz', 'Rycerz'], ['p_wrozka', 'Wróżka'], ['p_pirat', 'Piratka'], ['p_syrenka', 'Syrenka'],
   ['p_super', 'Superbohater'], ['p_dino', 'Dinozaurek'], ['p_czarodziej', 'Czarodziej'], ['p_detektyw', 'Detektywka'],
-  ['p_ninja', 'Ninja'], ['p_pilkarz', 'Piłkarz'], ['p_naukowiec', 'Naukowczyni'], ['p_weterynarz', 'Weterynarka'],
+  ['p_ninja', 'Ninja'], ['p_kucharz', 'Mały kucharz'], ['p_naukowiec', 'Naukowczyni'], ['p_weterynarz', 'Weterynarka'],
   ['p_malarka', 'Malarka'], ['p_konstruktor', 'Konstruktor robotów'], ['p_baletnica', 'Baletnica'], ['p_strazak', 'Strażak'],
 ].map(([id, name]) => ({ id, name, pic: true, img: `obrazy/postacie/${id}.webp` }));
 const CHAR3D = Object.fromEntries(CHARS3D.concat(PICS).map(c => [c.id, c]));

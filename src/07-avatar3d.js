@@ -15,7 +15,7 @@ const PICS = [
   ['p_lisek', 'Ola i lisek'], ['p_smok', 'Odkrywca ze smokiem'], ['p_kotek', 'Kotka w okularach'], ['p_astro', 'Astronauta'],
   ['p_rycerz', 'Rycerz'], ['p_wrozka', 'Wróżka'], ['p_pirat', 'Piratka'], ['p_syrenka', 'Syrenka'],
   ['p_super', 'Superbohater'], ['p_dino', 'Dinozaurek'], ['p_czarodziej', 'Czarodziej'], ['p_detektyw', 'Detektywka'],
-  ['p_ninja', 'Ninja'], ['p_pilkarz', 'Piłkarz'], ['p_naukowiec', 'Naukowczyni'], ['p_weterynarz', 'Weterynarka'],
+  ['p_ninja', 'Ninja'], ['p_kucharz', 'Mały kucharz'], ['p_naukowiec', 'Naukowczyni'], ['p_weterynarz', 'Weterynarka'],
   ['p_malarka', 'Malarka'], ['p_konstruktor', 'Konstruktor robotów'], ['p_baletnica', 'Baletnica'], ['p_strazak', 'Strażak'],
 ].map(([id, name]) => ({ id, name, pic: true, img: `obrazy/postacie/${id}.webp` }));
 const CHAR3D = Object.fromEntries(CHARS3D.concat(PICS).map(c => [c.id, c]));
