@@ -40,10 +40,10 @@ function pAv(p, cls = '') {
   if (a && a.img) return `<img class="av av-img${a.pic ? ' av-pic' : ''} ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
   return avatarSVG(avOf(p), cls);
 }
-// Safari nie pokazuje przezroczystości VP9 — tam zostaje obrazek
+// Safari nie pokazuje przezroczystości VP9 — tam animowany WebP (mniejszy, ale też się rusza)
 const VID_ALPHA = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
 function picVid(a, cls = '') {
-  if (!VID_ALPHA) return `<img class="av av-img av-pic ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
+  if (!VID_ALPHA) return `<img class="av av-img av-pic av-vid ${cls}" src="${esc(a.vid.replace(/\.webm$/, '.webp'))}" onerror="this.onerror=null;this.src='${esc(a.img)}'" alt="" draggable="false">`;
   return `<video class="av av-img av-pic av-vid ${cls}" src="${esc(a.vid)}" poster="${esc(a.img)}" autoplay loop muted playsinline disablepictureinpicture></video>`;
 }
 let THREE_LIB = null;

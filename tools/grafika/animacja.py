@@ -23,4 +23,9 @@ for i, f in enumerate(frames):
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', fps, '-i', f'{tmp}/a%04d.png',
                 '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0', '-crf', '34',
                 '-deadline', 'good', '-cpu-used', '4', '-auto-alt-ref', '0', dst], check=True)
-print('ok', dst, os.path.getsize(dst))
+# Safari nie obsługuje alfy w VP9: animowany WebP (10 kl./s, 320 px) jako zapas
+webp = dst[:-5] + '.webp'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', fps, '-i', f'{tmp}/a%04d.png',
+                '-vf', 'fps=10,scale=-2:320', '-c:v', 'libwebp_anim', '-lossless', '0', '-q:v', '55',
+                '-loop', '0', '-compression_level', '5', webp], check=True)
+print('ok', dst, os.path.getsize(dst), webp, os.path.getsize(webp))
