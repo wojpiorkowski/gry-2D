@@ -60,7 +60,7 @@ function playground(el, kids) {
 function vLanding() {
   const kids = Store.kids();
   view(`<section class="poster"><div class="poster-in wrap">
-      <img class="poster-kid l" src="obrazy/postacie/p_lisek.webp" alt="">
+      ${picVid(CHAR3D.p_lisek, 'poster-kid l').replace('class="av av-img av-pic ', 'class="')}
       <div class="poster-txt"><h1>Kraina Gier <span>klasy 2D</span></h1>
       <p class="lead">Mini gry z matematyki, polskiego, przyrody i angielskiego dla drugiej klasy. Każde dziecko gra swoją postacią, a Pani zadaje zadania i widzi postępy.</p></div>
       ${picVid(CHAR3D.p_super, 'poster-kid r').replace('class="av av-img av-pic ', 'class="')}

@@ -12,7 +12,7 @@ const CHARS3D = [
 // Postacie z bajki: obrazki wygenerowane w Higgsfield (render 3D w stylu filmów animowanych), tło wycięte.
 // To też „postacie” w sensie avatar3d = { id }, tylko bez modelu .glb, więc ożywiamy je animacją CSS.
 // Postacie z prawdziwą animacją (wideo z przezroczystym tłem, VP9 alfa); reszta ma tylko obrazek
-const RUCH = ['p_super'];
+const RUCH = ['p_super', 'p_lisek', 'p_kucharz', 'p_wrozka', 'p_czarodziej', 'p_dino', 'p_rycerz'];
 const PICS = [
   ['p_lisek', 'Ola i lisek'], ['p_smok', 'Odkrywca ze smokiem'], ['p_kotek', 'Kotka w okularach'], ['p_astro', 'Astronauta'],
   ['p_rycerz', 'Rycerz'], ['p_wrozka', 'Wróżka'], ['p_pirat', 'Piratka'], ['p_syrenka', 'Syrenka'],
