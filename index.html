@@ -457,6 +457,7 @@ body[data-v=vLanding]{background:#fff6e4}
 .gcard .gs{z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 @media (max-width:560px){.gcard .gcover{width:calc(100% + 24px);margin:-12px -12px 4px}.gcard .gs{position:absolute}}
 .av-img.av-pic{object-fit:contain;object-position:50% 100%;animation:pic-bob 2.6s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 100%;filter:drop-shadow(0 6px 6px rgba(31,45,71,.18))}
+.av-vid,.poster-kid.av-vid{animation:none!important}
 .av-pic.dance{animation:pic-dance 1.1s ease-in-out infinite}
 .av-pic.walk{animation:pic-walk .7s ease-in-out infinite}
 @keyframes pic-bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3%) scale(.985,1.015)}}
@@ -771,7 +772,7 @@ function seedLocal() {
     const id = 'demo' + i;
     S.kids[id] = { id, demo: true, email: name.toLowerCase().replace('ś', 's') + '@demo.pl', pin: hp('1111'), verified: true, name, created: now - 20 * DAY,
       avatar: { style, skin, hair, hairStyle: hs, eye, glasses: !!glasses, freckles: !!freckles, bow: i % 3 === 0 } };
-    const c3 = { Ala: 'p_kotek', Bartek: 'p_astro', Zosia: 'p_wrozka', Kuba: 'p_dino', Hania: 'p_syrenka', 'Staś': 'p_kucharz', Lena: 'p_czarodziej', Antek: 'p_rycerz' }[name];
+    const c3 = { Ala: 'p_kotek', Bartek: 'p_super', Zosia: 'p_wrozka', Kuba: 'p_dino', Hania: 'p_syrenka', 'Staś': 'p_kucharz', Lena: 'p_czarodziej', Antek: 'p_rycerz' }[name];
     if (c3) S.kids[id].avatar3d = { id: c3 };
     const weak = games[i % 8];
     const n = R(7, 16);
@@ -971,7 +972,7 @@ function vLanding() {
       <img class="poster-kid l" src="obrazy/postacie/p_lisek.webp" alt="">
       <div class="poster-txt"><h1>Kraina Gier <span>klasy 2D</span></h1>
       <p class="lead">Mini gry z matematyki, polskiego, przyrody i angielskiego dla drugiej klasy. Każde dziecko gra swoją postacią, a Pani zadaje zadania i widzi postępy.</p></div>
-      <img class="poster-kid r" src="obrazy/postacie/p_smok.webp" alt="">
+      ${picVid(CHAR3D.p_super, 'poster-kid r').replace('class="av av-img av-pic ', 'class="')}
     </div></section>
     <div class="wrap hero">
     <div class="hero-cta">
@@ -1871,13 +1872,15 @@ const CHARS3D = [
 ].map(([id, name, clips]) => ({ id, name, clips, glb: `postacie/${id}.glb.json`, img: `postacie/${id}.png` }));
 // Postacie z bajki: obrazki wygenerowane w Higgsfield (render 3D w stylu filmów animowanych), tło wycięte.
 // To też „postacie” w sensie avatar3d = { id }, tylko bez modelu .glb, więc ożywiamy je animacją CSS.
+// Postacie z prawdziwą animacją (wideo z przezroczystym tłem, VP9 alfa); reszta ma tylko obrazek
+const RUCH = ['p_super'];
 const PICS = [
   ['p_lisek', 'Ola i lisek'], ['p_smok', 'Odkrywca ze smokiem'], ['p_kotek', 'Kotka w okularach'], ['p_astro', 'Astronauta'],
   ['p_rycerz', 'Rycerz'], ['p_wrozka', 'Wróżka'], ['p_pirat', 'Piratka'], ['p_syrenka', 'Syrenka'],
   ['p_super', 'Superbohater'], ['p_dino', 'Dinozaurek'], ['p_czarodziej', 'Czarodziej'], ['p_detektyw', 'Detektywka'],
   ['p_ninja', 'Ninja'], ['p_kucharz', 'Mały kucharz'], ['p_naukowiec', 'Naukowczyni'], ['p_weterynarz', 'Weterynarka'],
   ['p_malarka', 'Malarka'], ['p_konstruktor', 'Konstruktor robotów'], ['p_baletnica', 'Baletnica'], ['p_strazak', 'Strażak'],
-].map(([id, name]) => ({ id, name, pic: true, img: `obrazy/postacie/${id}.webp` }));
+].map(([id, name]) => ({ id, name, pic: true, img: `obrazy/postacie/${id}.webp`, vid: RUCH.includes(id) ? `obrazy/ruch/${id}.webm` : null }));
 const CHAR3D = Object.fromEntries(CHARS3D.concat(PICS).map(c => [c.id, c]));
 // Strona na claude.ai nie serwuje plików .glb, więc build.sh pakuje je do .glb.json ({ b64 }); zwykłe .glb też działają
 async function loadGLB(url, loader) {
@@ -1894,8 +1897,15 @@ function av3dOf(p) {
 }
 function pAv(p, cls = '') {
   const a = av3dOf(p);
+  if (a && a.vid) return picVid(a, cls);
   if (a && a.img) return `<img class="av av-img${a.pic ? ' av-pic' : ''} ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
   return avatarSVG(avOf(p), cls);
+}
+// Safari nie pokazuje przezroczystości VP9 — tam zostaje obrazek
+const VID_ALPHA = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+function picVid(a, cls = '') {
+  if (!VID_ALPHA) return `<img class="av av-img av-pic ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
+  return `<video class="av av-img av-pic av-vid ${cls}" src="${esc(a.vid)}" poster="${esc(a.img)}" autoplay loop muted playsinline disablepictureinpicture></video>`;
 }
 let THREE_LIB = null;
 function loadThree() {

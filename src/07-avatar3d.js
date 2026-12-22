@@ -11,13 +11,15 @@ const CHARS3D = [
 ].map(([id, name, clips]) => ({ id, name, clips, glb: `postacie/${id}.glb.json`, img: `postacie/${id}.png` }));
 // Postacie z bajki: obrazki wygenerowane w Higgsfield (render 3D w stylu filmów animowanych), tło wycięte.
 // To też „postacie” w sensie avatar3d = { id }, tylko bez modelu .glb, więc ożywiamy je animacją CSS.
+// Postacie z prawdziwą animacją (wideo z przezroczystym tłem, VP9 alfa); reszta ma tylko obrazek
+const RUCH = ['p_super'];
 const PICS = [
   ['p_lisek', 'Ola i lisek'], ['p_smok', 'Odkrywca ze smokiem'], ['p_kotek', 'Kotka w okularach'], ['p_astro', 'Astronauta'],
   ['p_rycerz', 'Rycerz'], ['p_wrozka', 'Wróżka'], ['p_pirat', 'Piratka'], ['p_syrenka', 'Syrenka'],
   ['p_super', 'Superbohater'], ['p_dino', 'Dinozaurek'], ['p_czarodziej', 'Czarodziej'], ['p_detektyw', 'Detektywka'],
   ['p_ninja', 'Ninja'], ['p_kucharz', 'Mały kucharz'], ['p_naukowiec', 'Naukowczyni'], ['p_weterynarz', 'Weterynarka'],
   ['p_malarka', 'Malarka'], ['p_konstruktor', 'Konstruktor robotów'], ['p_baletnica', 'Baletnica'], ['p_strazak', 'Strażak'],
-].map(([id, name]) => ({ id, name, pic: true, img: `obrazy/postacie/${id}.webp` }));
+].map(([id, name]) => ({ id, name, pic: true, img: `obrazy/postacie/${id}.webp`, vid: RUCH.includes(id) ? `obrazy/ruch/${id}.webm` : null }));
 const CHAR3D = Object.fromEntries(CHARS3D.concat(PICS).map(c => [c.id, c]));
 // Strona na claude.ai nie serwuje plików .glb, więc build.sh pakuje je do .glb.json ({ b64 }); zwykłe .glb też działają
 async function loadGLB(url, loader) {
@@ -34,8 +36,15 @@ function av3dOf(p) {
 }
 function pAv(p, cls = '') {
   const a = av3dOf(p);
+  if (a && a.vid) return picVid(a, cls);
   if (a && a.img) return `<img class="av av-img${a.pic ? ' av-pic' : ''} ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
   return avatarSVG(avOf(p), cls);
+}
+// Safari nie pokazuje przezroczystości VP9 — tam zostaje obrazek
+const VID_ALPHA = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+function picVid(a, cls = '') {
+  if (!VID_ALPHA) return `<img class="av av-img av-pic ${cls}" src="${esc(a.img)}" alt="" draggable="false">`;
+  return `<video class="av av-img av-pic av-vid ${cls}" src="${esc(a.vid)}" poster="${esc(a.img)}" autoplay loop muted playsinline disablepictureinpicture></video>`;
 }
 let THREE_LIB = null;
 function loadThree() {

@@ -63,7 +63,7 @@ function vLanding() {
       <img class="poster-kid l" src="obrazy/postacie/p_lisek.webp" alt="">
       <div class="poster-txt"><h1>Kraina Gier <span>klasy 2D</span></h1>
       <p class="lead">Mini gry z matematyki, polskiego, przyrody i angielskiego dla drugiej klasy. Każde dziecko gra swoją postacią, a Pani zadaje zadania i widzi postępy.</p></div>
-      <img class="poster-kid r" src="obrazy/postacie/p_smok.webp" alt="">
+      ${picVid(CHAR3D.p_super, 'poster-kid r').replace('class="av av-img av-pic ', 'class="')}
     </div></section>
     <div class="wrap hero">
     <div class="hero-cta">
