@@ -70,7 +70,7 @@ class Menu extends Phaser.Scene {
     napis(this, 800, 92, 'Balonowy wyścig', 86, '#ffffff', { stroke: '#1d3557', strokeThickness: 15 });
     napis(this, 800, 184, 'Połącz dwie kule, które razem dają liczbę z tabliczki!', 36, '#1d3557', { stroke: '#ffffff', strokeThickness: 9 });
     glosnik(this, 800, 836, 38, 92, 0);
-    Menu.kto = Menu.kto || Phaser.Utils.Array.Shuffle([0, 1, 2, 3, 4, 5]).slice(0, 2);
+    Menu.kto = Menu.kto || [0, Phaser.Math.Between(1, PRZYJACIELE.length - 1)]; // 0 to postać wybrana na stronie startowej
     Menu.gracze = Menu.gracze || 2;
     // postacie graczy: kliknięcie zmienia
     this.post = [];
@@ -81,7 +81,7 @@ class Menu extends Phaser.Scene {
         this.post[i] = przyjaciel(this, x, 748, 430, Menu.kto[i]).setInteractive({ useHandCursor: true });
         this.post[i].on('pointerdown', zmien); this.post[i].hop(1, 26);
       };
-      const zmien = () => { SFX.tap(); do Menu.kto[i] = (Menu.kto[i] + 1) % 6; while (Menu.kto[i] === Menu.kto[1 - i]); rys(); };
+      const zmien = () => { SFX.tap(); do Menu.kto[i] = (Menu.kto[i] + 1) % PRZYJACIELE.length; while (Menu.kto[i] === Menu.kto[1 - i]); rys(); };
       rys();
       this['pod' + i] = button(this, x, 832, 300, 76, 'Zmień', KOL[i], zmien, 34);
     });

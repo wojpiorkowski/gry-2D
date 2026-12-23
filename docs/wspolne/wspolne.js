@@ -132,6 +132,32 @@ function przyjaciel(scene, x, y, h, i) {
   return s;
 }
 
+// ---------- ruch bohatera, który ma nagrane tylko czekanie ----------
+// Superbohater ma prawdziwy bieg, skok i radość. Pozostałe postacie na razie nie, więc ich ruch udajemy:
+// bieg to pochylenie i drobne podskoki, skok i radość to unoszenie. Zmieniamy tylko punkt zaczepienia i kąt,
+// żeby nie wchodzić w drogę przesunięciom, które ustawiają gry.
+const RUCH_SKOK = 1.1; // sekundy, tyle samo trwa nagrany skok superbohatera
+function ozyw(s, skok = 0.42) {
+  if (!ASSETS.udawanyRuch) return s;
+  const m = ASSETS.anims.idle, sc = s.scene;
+  let klucz = 'idle', start = 0, kat = 0;
+  const krok = czas => {
+    const teraz = s.anims.currentAnim ? s.anims.currentAnim.key : 'idle';
+    if (teraz !== klucz) { klucz = teraz; start = czas; }
+    const t = (czas - start) / 1000, strona = s.flipX ? -1 : 1;
+    let wys = 0, cel = 0;
+    if (klucz === 'run') { wys = Math.abs(Math.sin(t * 11)) * 0.07; cel = strona * (9 + Math.sin(t * 11) * 3); }
+    if (klucz === 'jump') { const p = Phaser.Math.Clamp((t / RUCH_SKOK - 0.15) / 0.65, 0, 1); wys = 4 * p * (1 - p) * skok; cel = strona * (p > 0 && p < 1 ? 10 * Math.cos(p * Math.PI) : 0); }
+    if (klucz === 'cheer' && t < 2.1) { wys = Math.abs(Math.sin(t / 0.7 * Math.PI)) * 0.2; cel = Math.sin(t / 0.7 * Math.PI) * 7; }
+    if (klucz === 'sad') cel = Math.sin(t * 22) * 5 * Math.max(0, 1 - t / 0.7);
+    kat += (cel - kat) * 0.3;
+    s.setAngle(kat).setOrigin(0.5, m.feet + wys * m.stand_h / m.fh);
+  };
+  sc.events.on('update', krok);
+  s.once('destroy', () => sc.events.off('update', krok));
+  return s;
+}
+
 // serduszka i gwiazdki nad postacią
 function serca(scene, x, y, n = 9) {
   for (let i = 0; i < n; i++) {

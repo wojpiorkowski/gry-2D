@@ -131,7 +131,7 @@ class Shop extends Phaser.Scene {
 
     // bohater-sprzedawca za ladą
     const a = ASSETS.anims.idle;
-    this.hero = this.add.sprite(HERO_X, HERO_FEET, 'idle').setOrigin(0.5, a.feet).setScale(HERO_H / a.stand_h).setFlipX(true).play('idle').setDepth(5);
+    this.hero = ozyw(this.add.sprite(HERO_X, HERO_FEET, 'idle')).setOrigin(0.5, a.feet).setScale(HERO_H / a.stand_h).setFlipX(true).play('idle').setDepth(5);
     this.hero.on('animationcomplete', anim => { if (anim.key !== 'idle') this.hero.play('idle'); });
     this.drawCounter();
 

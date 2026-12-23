@@ -85,7 +85,7 @@ class Play extends Phaser.Scene {
     // bohater
     this.num = 0;
     const ia = ASSETS.anims.idle;
-    this.hero = this.add.sprite(this.xOf(0), GROUND_Y, 'idle').setOrigin(0.5, ia.feet);
+    this.hero = ozyw(this.add.sprite(this.xOf(0), GROUND_Y, 'idle'), 0.16).setOrigin(0.5, ia.feet);
     this.hero.setScale(HERO_H / ia.stand_h);
     this.hero.play('idle');
     this.heroBob = 0;

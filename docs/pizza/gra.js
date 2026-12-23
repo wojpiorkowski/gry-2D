@@ -334,7 +334,7 @@ class Kuchnia extends Phaser.Scene {
     g.fillStyle(0xffffff, 1); g.fillRoundedRect(560, 130, 900, 620, 44);
     g.lineStyle(8, 0xffb703, 1); g.strokeRoundedRect(560, 130, 900, 620, 44);
     const a = ASSETS.anims.cheer;
-    const s = this.add.sprite(300, 820, 'cheer').setOrigin(0.5, a.feet).setScale(480 / a.stand_h).setDepth(2001).play('cheer');
+    const s = ozyw(this.add.sprite(300, 820, 'cheer')).setOrigin(0.5, a.feet).setScale(480 / a.stand_h).setDepth(2001).play('cheer');
     s.on('animationcomplete', x => { if (x.key === 'cheer') s.play('idle'); });
     const X = 1010;
     napis(this, X, 215, 'Wszyscy najedzeni!', 62, '#1d3557').setDepth(2002);

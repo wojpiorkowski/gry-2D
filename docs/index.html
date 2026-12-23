@@ -13,10 +13,15 @@ html{background:#a9cdf0}
 body{margin:0;min-height:100vh;font-family:"Arial Rounded MT Bold",Nunito,"Trebuchet MS",Arial,sans-serif;color:#1d3557}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(wspolne/obrazy/tlo-wyspa.webp) center/cover}
 header{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,28px);padding:clamp(16px,3vw,36px) 16px 0}
-header img{height:clamp(110px,17vw,220px);display:block}
+header canvas{height:clamp(130px,17vw,240px);width:clamp(130px,17vw,240px);display:block}
 header div{background:#fffdf7;border:4px solid #ffb703;border-radius:28px;padding:clamp(14px,2vw,26px) clamp(18px,3vw,42px);margin-bottom:clamp(12px,2vw,28px)}
 h1{margin:0;font-size:clamp(28px,4.4vw,58px);line-height:1.1;text-wrap:balance}
 header p{margin:8px 0 0;font-size:clamp(16px,1.7vw,24px);line-height:1.35}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1500px;margin:0 auto;padding:6px 16px 4px}
+nav button{flex:none;width:96px;height:96px;padding:0;border:5px solid #fffdf7;border-radius:50%;overflow:hidden;background:#d3ecff;cursor:pointer;box-shadow:0 4px 10px #1d355740;touch-action:manipulation}
+nav button[aria-checked=true]{border-color:#ffb703;outline:5px solid #ffb703;background:#fff0c2}
+nav button:focus-visible{outline:5px solid #1d3557}
+nav img{display:block;width:100%;height:100%}
 main{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,1.8vw,28px);max-width:1720px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(14px,2.4vw,40px) 40px}
 main a{flex:0 1 380px;display:flex;flex-direction:column;background:#fffdf7;border-radius:24px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 6px 0 #1d355733,0 14px 28px #1d355740;transition:transform .15s}
 main a:hover{transform:translateY(-5px)}
@@ -26,18 +31,20 @@ main img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 main span{display:block;padding:14px 20px 18px}
 main strong{display:block;font-size:26px;line-height:1.2}
 main small{display:block;margin-top:5px;font-size:18px;line-height:1.35;font-family:Arial,sans-serif}
-@media (max-width:600px){header{flex-direction:column;align-items:center;gap:0}header img{order:-1;margin-bottom:-6px}header div{text-align:center}}
+@media (max-width:760px){nav{gap:10px}nav button{width:72px;height:72px;border-width:4px}}
+@media (max-width:600px){header{flex-direction:column;align-items:center;gap:0}header canvas{order:-1;margin-bottom:-6px}header div{text-align:center}}
 @media (prefers-reduced-motion:reduce){main a{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <img src="wspolne/bohater.webp" alt="">
+  <canvas id="ja" role="img" aria-label="Wybrana postać"></canvas>
   <div>
     <h1>Gry dla klasy 2D</h1>
-    <p>Wybierz grę i graj od razu!</p>
+    <p>Wybierz postać i grę!</p>
   </div>
 </header>
+<nav id="postacie" role="radiogroup" aria-label="Wybór postaci"></nav>
 <main>
   <a href="skoczek/"><img src="wspolne/okladki/skoczek.jpg" alt=""><span><strong>Skoczek liczb</strong><small>Dodawanie i odejmowanie do 100</small></span></a>
   <a href="biegacz/"><img src="wspolne/okladki/biegacz.jpg" alt=""><span><strong>Ortograficzny biegacz</strong><small>ó czy u, rz czy ż, ch czy h</small></span></a>
@@ -47,5 +54,37 @@ main small{display:block;margin-top:5px;font-size:18px;line-height:1.35;font-fam
   <a href="sklepik/"><img src="wspolne/okladki/sklepik.jpg" alt=""><span><strong>Sklepik bohatera</strong><small>Pieniądze i wydawanie reszty</small></span></a>
   <a href="sciezka/"><img src="wspolne/okladki/sciezka.jpg" alt=""><span><strong>Ścieżka bohatera</strong><small>Programowanie strzałkami, 10 poziomów</small></span></a>
 </main>
+<script src="wspolne/zasoby.js"></script>
+<script>
+// wybór postaci: zapamiętany w przeglądarce, czytają go wszystkie gry (zasoby.js)
+const plotno = document.getElementById('ja'), pedzel = plotno.getContext('2d'), nav = document.getElementById('postacie');
+const spokojnie = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ja = wybranaPostac(), arkusz = null, t0 = 0;
+plotno.width = plotno.height = 460;
+function pokaz(p) {
+  ja = p; plotno.setAttribute('aria-label', 'Wybrana postać: ' + p.nazwa);
+  nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.id === p.id));
+  const im = new Image();
+  im.onload = () => { if (ja === p) { arkusz = im; t0 = performance.now(); rysuj(t0); } };
+  im.src = p.src.replace('../', '');
+}
+function rysuj(t) {
+  if (!arkusz) return;
+  const p = ja, k = spokojnie ? 0 : Math.floor((t - t0) / 1000 * p.fps) % p.n, s = Math.min(460 / p.fw, 460 / p.fh);
+  pedzel.clearRect(0, 0, 460, 460);
+  pedzel.drawImage(arkusz, k % 8 * p.fw, Math.floor(k / 8) * p.fh, p.fw, p.fh, (460 - p.fw * s) / 2, 460 - p.fh * s, p.fw * s, p.fh * s);
+}
+POSTACIE.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.id = p.id; b.title = p.nazwa; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', p.nazwa);
+  b.innerHTML = `<img src="wspolne/portrety/${p.id}.webp" alt="">`;
+  b.onclick = () => { try { localStorage.setItem('gry2d.postac', JSON.stringify(p.id)); } catch (e) { /* bez zapamiętania */ } arkusz = null; pokaz(p); };
+  nav.append(b);
+});
+pokaz(ja);
+// powrót przyciskiem „wstecz” też pokazuje aktualny wybór
+addEventListener('pageshow', e => { if (e.persisted) pokaz(wybranaPostac()); });
+if (!spokojnie) requestAnimationFrame(function klatka(t) { rysuj(t); requestAnimationFrame(klatka); });
+</script>
 </body>
 </html>
