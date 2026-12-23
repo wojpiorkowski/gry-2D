@@ -4,6 +4,16 @@ Prototyp portalu z mini grami edukacyjnymi dla klasy 2D szkoły podstawowej, do 
 
 Wersja online (claude.ai, wspólna baza i AI): https://claude.ai/artifact/3oz22K6rb7hEGJZqgwAK3g
 
+## Gry na GitHub Pages (`docs/`)
+
+Siedem gier w Phaserze 4 ze stroną startową, bez logowania i bez zbierania danych (wyniki zostają tylko w przeglądarce): https://wojpiorkowski.github.io/gry-2d/
+
+- Strona nie wymaga budowania. Pages serwuje katalog `docs/` z gałęzi `main` (Settings → Pages → Deploy from a branch).
+- `docs/<gra>/gra.js` to kod gry, `docs/wspolne/` to silnik, dźwięk, przyciski i grafiki wspólne dla wszystkich gier.
+- Podgląd lokalny: `python3 -m http.server -d docs`.
+
+Reszta tego pliku opisuje wcześniejszy prototyp portalu z kontami.
+
 ## Co jest w środku
 
 - **Konta dzieci**: e-mail rodzica + 4-cyfrowy PIN (wpisywany dwa razy), potwierdzenie e-maila kodem, „Zapomniałem PIN-u”, imię dziecka. Po 5 błędnych PIN-ach logowanie blokuje się na minutę.

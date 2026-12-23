@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gry dla klasy 2D</title>
+<meta name="description" content="Siedem gier z matematyki, ortografii i logicznego myślenia dla drugiej klasy. Działają od razu w przeglądarce, bez logowania.">
+<link rel="icon" href="wspolne/ikona.png">
+<style>
+*{box-sizing:border-box}
+html{background:#a9cdf0}
+body{margin:0;min-height:100vh;font-family:"Arial Rounded MT Bold",Nunito,"Trebuchet MS",Arial,sans-serif;color:#1d3557}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(wspolne/obrazy/tlo-wyspa.webp) center/cover}
+header{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,28px);padding:clamp(16px,3vw,36px) 16px 0}
+header img{height:clamp(110px,17vw,220px);display:block}
+header div{background:#fffdf7;border:4px solid #ffb703;border-radius:28px;padding:clamp(14px,2vw,26px) clamp(18px,3vw,42px);margin-bottom:clamp(12px,2vw,28px)}
+h1{margin:0;font-size:clamp(28px,4.4vw,58px);line-height:1.1;text-wrap:balance}
+header p{margin:8px 0 0;font-size:clamp(16px,1.7vw,24px);line-height:1.35}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,1.8vw,28px);max-width:1720px;margin:0 auto;padding:clamp(12px,2vw,28px) clamp(14px,2.4vw,40px) 40px}
+main a{flex:0 1 380px;display:flex;flex-direction:column;background:#fffdf7;border-radius:24px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 6px 0 #1d355733,0 14px 28px #1d355740;transition:transform .15s}
+main a:hover{transform:translateY(-5px)}
+main a:active{transform:translateY(3px)}
+main a:focus-visible{outline:6px solid #ffb703;outline-offset:3px}
+main img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+main span{display:block;padding:14px 20px 18px}
+main strong{display:block;font-size:26px;line-height:1.2}
+main small{display:block;margin-top:5px;font-size:18px;line-height:1.35;font-family:Arial,sans-serif}
+@media (max-width:600px){header{flex-direction:column;align-items:center;gap:0}header img{order:-1;margin-bottom:-6px}header div{text-align:center}}
+@media (prefers-reduced-motion:reduce){main a{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="wspolne/bohater.webp" alt="">
+  <div>
+    <h1>Gry dla klasy 2D</h1>
+    <p>Wybierz grę i graj od razu!</p>
+  </div>
+</header>
+<main>
+  <a href="skoczek/"><img src="wspolne/okladki/skoczek.jpg" alt=""><span><strong>Skoczek liczb</strong><small>Dodawanie i odejmowanie do 100</small></span></a>
+  <a href="biegacz/"><img src="wspolne/okladki/biegacz.jpg" alt=""><span><strong>Ortograficzny biegacz</strong><small>ó czy u, rz czy ż, ch czy h</small></span></a>
+  <a href="balony/"><img src="wspolne/okladki/balony.jpg" alt=""><span><strong>Balonowy wyścig</strong><small>Pary do 10, 20 i 100, także we dwoje przy tablicy</small></span></a>
+  <a href="zegar/"><img src="wspolne/okladki/zegar.jpg" alt=""><span><strong>Stacja zegarowa</strong><small>Godziny, wpół do, kwadranse</small></span></a>
+  <a href="pizza/"><img src="wspolne/okladki/pizza.jpg" alt=""><span><strong>Pizzeria</strong><small>Mnożenie i dzielenie po równo</small></span></a>
+  <a href="sklepik/"><img src="wspolne/okladki/sklepik.jpg" alt=""><span><strong>Sklepik bohatera</strong><small>Pieniądze i wydawanie reszty</small></span></a>
+  <a href="sciezka/"><img src="wspolne/okladki/sciezka.jpg" alt=""><span><strong>Ścieżka bohatera</strong><small>Programowanie strzałkami, 10 poziomów</small></span></a>
+</main>
+</body>
+</html>
