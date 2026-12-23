@@ -173,7 +173,7 @@ class Play extends Phaser.Scene {
 
     // bohater
     const a = ASSETS.anims.idle;
-    this.hero = this.add.sprite(this.cx(this.start[0]), this.cy(this.start[1]) + 34, 'idle').setOrigin(0.5, a.feet).setScale(HERO_H / a.stand_h);
+    this.hero = ozyw(this.add.sprite(this.cx(this.start[0]), this.cy(this.start[1]) + 34, 'idle')).setOrigin(0.5, a.feet).setScale(HERO_H / a.stand_h);
     this.hero.play('idle');
     this.hero.setDepth(this.hero.y);
     this.pos = this.start.slice();

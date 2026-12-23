@@ -98,7 +98,7 @@ class Menu extends Phaser.Scene {
     this.add.image(0, 0, 'bg2').setOrigin(0).setDisplaySize(W * 2, H);
     this.add.rectangle(0, 0, W, H, 0xffffff, 0.25).setOrigin(0);
     const a = ASSETS.anims.idle;
-    this.add.sprite(330, 740, 'idle').setOrigin(0.5, a.feet).setScale(420 / a.stand_h).play('idle');
+    ozyw(this.add.sprite(330, 740, 'idle')).setOrigin(0.5, a.feet).setScale(420 / a.stand_h).play('idle');
     this.add.text(1000, 150, 'Ortograficzny biegacz', { fontFamily: FONT, fontSize: '76px', fontStyle: 'bold', color: '#ffffff', stroke: '#1d3557', strokeThickness: 14 }).setOrigin(0.5);
     this.add.text(1000, 222, 'Kliknij brakującą literę, zanim dobiegniesz do przeszkody!', { fontFamily: FONT, fontSize: '36px', color: '#1d3557', stroke: '#ffffff', strokeThickness: 8 }).setOrigin(0.5);
     this.add.text(1000, 290, 'Wybierz, co ćwiczymy:', { fontFamily: FONT, fontSize: '44px', fontStyle: 'bold', color: '#1d3557', stroke: '#ffffff', strokeThickness: 10 }).setOrigin(0.5);
@@ -128,7 +128,7 @@ class Run extends Phaser.Scene {
     this.ground = this.add.tileSprite(0, GROUND_Y - 8, W, H - GROUND_Y + 8, 'ground').setOrigin(0);
 
     const a = ASSETS.anims.run;
-    this.hero = this.add.sprite(HERO_X, GROUND_Y, 'run').setOrigin(0.5, a.feet).setScale(HERO_H / a.stand_h);
+    this.hero = ozyw(this.add.sprite(HERO_X, GROUND_Y, 'run')).setOrigin(0.5, a.feet).setScale(HERO_H / a.stand_h);
     this.hero.play('run');
     this.shadow = this.add.ellipse(HERO_X, GROUND_Y + 6, 170, 26, 0x2a3b6b, 0.22);
     this.children.moveBelow(this.shadow, this.hero);
