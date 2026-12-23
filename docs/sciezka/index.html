@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Ścieżka bohatera · Gry dla klasy 2D</title>
+<link rel="icon" href="../wspolne/ikona.png">
+<link rel="stylesheet" href="../wspolne/gra.css">
+</head>
+<body>
+<div id="tlo" style="background-image:url(../wspolne/obrazy/tlo-wyspa.webp)"></div>
+<div id="laduje">Wczytuję grę…</div>
+<div id="game"></div>
+<div id="obroc">Obróć telefon, gra będzie większa</div>
+<script src="../wspolne/phaser.min.js"></script>
+<script src="../wspolne/zasoby.js"></script>
+<script>const ASSETS = zasoby('tlo-wyspa', ["idle", "run", "jump", "cheer", "sad"]);</script>
+<script src="../wspolne/wspolne.js"></script>
+<script src="gra.js"></script>
+<script src="../wspolne/start.js"></script>
+</body>
+</html>
