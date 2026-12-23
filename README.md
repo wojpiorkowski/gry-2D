@@ -6,7 +6,7 @@ Wersja online (claude.ai, wspólna baza i AI): https://claude.ai/artifact/3oz22K
 
 ## Gry na GitHub Pages (`docs/`)
 
-Siedem gier w Phaserze 4 ze stroną startową, bez logowania i bez zbierania danych (wyniki zostają tylko w przeglądarce): https://wojpiorkowski.github.io/gry-2d/
+Siedem gier w Phaserze 4 ze stroną startową, bez logowania i bez zbierania danych (wyniki zostają tylko w przeglądarce): https://wojpiorkowski.github.io/gry-2D/
 
 - Strona nie wymaga budowania. Pages serwuje katalog `docs/` z gałęzi `main` (Settings → Pages → Deploy from a branch).
 - `docs/<gra>/gra.js` to kod gry, `docs/wspolne/` to silnik, dźwięk, przyciski i grafiki wspólne dla wszystkich gier.
