@@ -11,6 +11,7 @@ Siedem gier w Phaserze 4 ze stroną startową, bez logowania i bez zbierania dan
 - Strona nie wymaga budowania. Pages serwuje katalog `docs/` z gałęzi `main` (Settings → Pages → Deploy from a branch).
 - `docs/<gra>/gra.js` to kod gry, `docs/wspolne/` to silnik, dźwięk, przyciski i grafiki wspólne dla wszystkich gier.
 - Postać wybrana na stronie startowej (12 do wyboru, `docs/wspolne/zasoby.js`) gra we wszystkich grach. Nagrany bieg, skok i radość ma na razie tylko superbohater, reszcie ruch dorabia `ozyw()` w `wspolne.js`.
+- Przed publikacją zmian w `docs/` uruchom `./wersja.sh`, inaczej przeglądarki mogą przez 10 minut mieszać stare pliki z nowymi.
 - Podgląd lokalny: `python3 -m http.server -d docs`.
 
 Reszta tego pliku opisuje wcześniejszy prototyp portalu z kontami.

@@ -1,4 +1,6 @@
 // Arkusze klatek postaci. Superbohater ma wszystkie ruchy, pozostałe postacie na razie tylko czekanie.
+// numer podbija wersja.sh
+const WERSJA = '3';
 const RUCHY = {
   idle: {"src": "../wspolne/obrazy/bohater-idle.webp", "fw": 294, "fh": 395, "n": 38, "fps": 15, "loop": true, "stand_h": 348, "feet": 0.9696},
   run: {"src": "../wspolne/obrazy/bohater-run.webp", "fw": 294, "fh": 395, "n": 28, "fps": 24, "loop": true, "stand_h": 348, "feet": 0.9696},
@@ -21,6 +23,7 @@ const POSTACIE = [
   {"id": "astro", "nazwa": "Astronauta", "src": "../wspolne/obrazy/astro.webp", "fw": 265, "fh": 420, "n": 31, "fps": 12, "stand_h": 408, "feet": 0.9857},
   {"id": "ninja", "nazwa": "Ninja", "src": "../wspolne/obrazy/ninja.webp", "fw": 299, "fh": 283, "n": 31, "fps": 12, "stand_h": 300, "feet": 0.9788},
 ];
+[...Object.values(RUCHY), ...POSTACIE].forEach(a => { a.src += '?v=' + WERSJA; });
 
 // postać wybrana na stronie startowej
 function wybranaPostac() {
@@ -41,7 +44,7 @@ function zasoby(tlo, ruchy, wszyscy = false) {
   const ja = wybranaPostac(), bohater = POSTACIE[0];
   const wszystkieRuchy = ja === bohater ? RUCHY : ruchyZCzekania(ja);
   return {
-    bg: '../wspolne/obrazy/' + tlo + '.webp',
+    bg: '../wspolne/obrazy/' + tlo + '.webp?v=' + WERSJA,
     anims: Object.fromEntries(ruchy.map(k => [k, wszystkieRuchy[k]])),
     customers: wszyscy ? [ja, ...POSTACIE.filter(p => p !== ja)] : POSTACIE.slice(1, 7).map(p => (p === ja ? bohater : p)),
     udawanyRuch: ja !== bohater,

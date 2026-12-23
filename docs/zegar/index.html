@@ -4,20 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
+<script>
+// gdyby przeglądarka zmieszała stare i nowe pliki i skrypt się wywrócił, raz wczytujemy stronę od nowa
+addEventListener('error', () => {
+  if (window.ruszyla || /[?&]od=/.test(location.search)) return;
+  location.replace(location.pathname + '?od=' + Date.now());
+}, true);
+</script>
 <title>Stacja zegarowa · Gry dla klasy 2D</title>
-<link rel="icon" href="../wspolne/ikona.png">
-<link rel="stylesheet" href="../wspolne/gra.css">
+<link rel="icon" href="../wspolne/ikona.png?v=3">
+<link rel="stylesheet" href="../wspolne/gra.css?v=3">
 </head>
 <body>
-<div id="tlo" style="background-image:url(../wspolne/obrazy/tlo-brama.webp)"></div>
+<div id="tlo" style="background-image:url(../wspolne/obrazy/tlo-brama.webp?v=3)"></div>
 <div id="laduje">Wczytuję grę…</div>
 <div id="game"></div>
 <div id="obroc">Obróć telefon, gra będzie większa</div>
-<script src="../wspolne/phaser.min.js"></script>
-<script src="../wspolne/zasoby.js"></script>
+<script src="../wspolne/phaser.min.js?v=3"></script>
+<script src="../wspolne/zasoby.js?v=3"></script>
 <script>const ASSETS = zasoby('tlo-brama', ["idle", "cheer"]);</script>
-<script src="../wspolne/wspolne.js"></script>
-<script src="gra.js"></script>
-<script src="../wspolne/start.js"></script>
+<script src="../wspolne/wspolne.js?v=3"></script>
+<script src="gra.js?v=3"></script>
+<script src="../wspolne/start.js?v=3"></script>
 </body>
 </html>

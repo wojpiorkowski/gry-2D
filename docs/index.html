@@ -4,14 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<script>
+// gdyby przeglądarka zmieszała stare i nowe pliki i skrypt się wywrócił, raz wczytujemy stronę od nowa
+addEventListener('error', () => {
+  if (window.ruszyla || /[?&]od=/.test(location.search)) return;
+  location.replace(location.pathname + '?od=' + Date.now());
+}, true);
+</script>
 <title>Gry dla klasy 2D</title>
 <meta name="description" content="Siedem gier z matematyki, ortografii i logicznego myślenia dla drugiej klasy. Działają od razu w przeglądarce, bez logowania.">
-<link rel="icon" href="wspolne/ikona.png">
+<link rel="icon" href="wspolne/ikona.png?v=3">
 <style>
 *{box-sizing:border-box}
 html{background:#a9cdf0}
 body{margin:0;min-height:100vh;font-family:"Arial Rounded MT Bold",Nunito,"Trebuchet MS",Arial,sans-serif;color:#1d3557}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(wspolne/obrazy/tlo-wyspa.webp) center/cover}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(wspolne/obrazy/tlo-wyspa.webp?v=3) center/cover}
 header{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,28px);padding:clamp(16px,3vw,36px) 16px 0}
 header canvas{height:clamp(130px,17vw,240px);width:clamp(130px,17vw,240px);display:block}
 header div{background:#fffdf7;border:4px solid #ffb703;border-radius:28px;padding:clamp(14px,2vw,26px) clamp(18px,3vw,42px);margin-bottom:clamp(12px,2vw,28px)}
@@ -46,15 +53,15 @@ main small{display:block;margin-top:5px;font-size:18px;line-height:1.35;font-fam
 </header>
 <nav id="postacie" role="radiogroup" aria-label="Wybór postaci"></nav>
 <main>
-  <a href="skoczek/"><img src="wspolne/okladki/skoczek.jpg" alt=""><span><strong>Skoczek liczb</strong><small>Dodawanie i odejmowanie do 100</small></span></a>
-  <a href="biegacz/"><img src="wspolne/okladki/biegacz.jpg" alt=""><span><strong>Ortograficzny biegacz</strong><small>ó czy u, rz czy ż, ch czy h</small></span></a>
-  <a href="balony/"><img src="wspolne/okladki/balony.jpg" alt=""><span><strong>Balonowy wyścig</strong><small>Pary do 10, 20 i 100, także we dwoje przy tablicy</small></span></a>
-  <a href="zegar/"><img src="wspolne/okladki/zegar.jpg" alt=""><span><strong>Stacja zegarowa</strong><small>Godziny, wpół do, kwadranse</small></span></a>
-  <a href="pizza/"><img src="wspolne/okladki/pizza.jpg" alt=""><span><strong>Pizzeria</strong><small>Mnożenie i dzielenie po równo</small></span></a>
-  <a href="sklepik/"><img src="wspolne/okladki/sklepik.jpg" alt=""><span><strong>Sklepik bohatera</strong><small>Pieniądze i wydawanie reszty</small></span></a>
-  <a href="sciezka/"><img src="wspolne/okladki/sciezka.jpg" alt=""><span><strong>Ścieżka bohatera</strong><small>Programowanie strzałkami, 10 poziomów</small></span></a>
+  <a href="skoczek/"><img src="wspolne/okladki/skoczek.jpg?v=3" alt=""><span><strong>Skoczek liczb</strong><small>Dodawanie i odejmowanie do 100</small></span></a>
+  <a href="biegacz/"><img src="wspolne/okladki/biegacz.jpg?v=3" alt=""><span><strong>Ortograficzny biegacz</strong><small>ó czy u, rz czy ż, ch czy h</small></span></a>
+  <a href="balony/"><img src="wspolne/okladki/balony.jpg?v=3" alt=""><span><strong>Balonowy wyścig</strong><small>Pary do 10, 20 i 100, także we dwoje przy tablicy</small></span></a>
+  <a href="zegar/"><img src="wspolne/okladki/zegar.jpg?v=3" alt=""><span><strong>Stacja zegarowa</strong><small>Godziny, wpół do, kwadranse</small></span></a>
+  <a href="pizza/"><img src="wspolne/okladki/pizza.jpg?v=3" alt=""><span><strong>Pizzeria</strong><small>Mnożenie i dzielenie po równo</small></span></a>
+  <a href="sklepik/"><img src="wspolne/okladki/sklepik.jpg?v=3" alt=""><span><strong>Sklepik bohatera</strong><small>Pieniądze i wydawanie reszty</small></span></a>
+  <a href="sciezka/"><img src="wspolne/okladki/sciezka.jpg?v=3" alt=""><span><strong>Ścieżka bohatera</strong><small>Programowanie strzałkami, 10 poziomów</small></span></a>
 </main>
-<script src="wspolne/zasoby.js"></script>
+<script src="wspolne/zasoby.js?v=3"></script>
 <script>
 // wybór postaci: zapamiętany w przeglądarce, czytają go wszystkie gry (zasoby.js)
 const plotno = document.getElementById('ja'), pedzel = plotno.getContext('2d'), nav = document.getElementById('postacie');
@@ -77,11 +84,12 @@ function rysuj(t) {
 POSTACIE.forEach(p => {
   const b = document.createElement('button');
   b.type = 'button'; b.dataset.id = p.id; b.title = p.nazwa; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', p.nazwa);
-  b.innerHTML = `<img src="wspolne/portrety/${p.id}.webp" alt="">`;
+  b.innerHTML = `<img src="wspolne/portrety/${p.id}.webp?v=3" alt="">`;
   b.onclick = () => { try { localStorage.setItem('gry2d.postac', JSON.stringify(p.id)); } catch (e) { /* bez zapamiętania */ } arkusz = null; pokaz(p); };
   nav.append(b);
 });
 pokaz(ja);
+window.ruszyla = true;
 // powrót przyciskiem „wstecz” też pokazuje aktualny wybór
 addEventListener('pageshow', e => { if (e.persisted) pokaz(wybranaPostac()); });
 if (!spokojnie) requestAnimationFrame(function klatka(t) { rysuj(t); requestAnimationFrame(klatka); });
